@@ -19,6 +19,8 @@ srml-support = { git = "https://github.com/paritytech/substrate", default_featur
 srml-system = { git = "https://github.com/paritytech/substrate", default_features = false }
 srml-balances = { git = "https://github.com/paritytech/substrate", default_features = false }
 
+# cxrml module
+cxrml-support = { path = "../support",  default_features = false }
 
 [features]
 default = ["std"]
@@ -36,4 +38,5 @@ std=[
     "srml-support/std",
     "srml-system/std",
     "srml-balances/std",
+    "cxrml-support/std",
 ]
