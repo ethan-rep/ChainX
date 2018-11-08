@@ -17,6 +17,7 @@ srml-support = { git = "https://github.com/paritytech/substrate", default_featur
 srml-system = { git = "https://github.com/paritytech/substrate", default_features = false }
 srml-balances = { git = "https://github.com/paritytech/substrate", default_features = false }
 cxrml-tokenbalances = { path = "../tokenbalances" }
+log = "0.4"
 
 # cxrml module
 cxrml-support = { path = "../support",  default_features = false }
