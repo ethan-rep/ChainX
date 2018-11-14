@@ -1,5 +1,5 @@
 [package]
-name = "cxrml-pendingorders"
+name = "cxrml-exchange-pendingorders"
 version = "0.1.0"
 authors = ["Chainpool <https://www.chainx.org>"]
 
