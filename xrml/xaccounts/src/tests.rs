@@ -10,7 +10,7 @@ use runtime_primitives::testing::{Digest, DigestItem, Header};
 use runtime_primitives::traits::{BlakeTwo256, Identity};
 use runtime_primitives::BuildStorage;
 use substrate_primitives::{Blake2Hasher, H256};
-use {balances, consensus, session, system, timestamp, xassets, GenesisConfig, Module, Trait};
+use {balances, consensus, session, system, timestamp, GenesisConfig, Module, Trait};
 
 impl_outer_origin! {
     pub enum Origin for Test {}
@@ -43,10 +43,6 @@ impl balances::Trait for Test {
     type OnFreeBalanceZero = ();
     type EnsureAccountLiquid = ();
     type Event = ();
-}
-impl xassets::Trait for Test {
-    type Event = ();
-    type OnAssetChanged = ();
 }
 impl timestamp::Trait for Test {
     const TIMESTAMP_SET_POSITION: u32 = 0;
@@ -128,6 +124,7 @@ fn issue_should_work() {
                 frozen_duration: 1
             }
         );
+        assert_eq!(XAccounts::certs(), [b"alice".to_vec()]);
         assert_eq!(XAccounts::remaining_shares_of(b"alice".to_vec()), 50);
         assert_noop!(
             XAccounts::issue(b"alice".to_vec(), 1, 1),
