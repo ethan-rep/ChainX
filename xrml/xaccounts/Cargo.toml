@@ -36,4 +36,6 @@ std=[
     "srml-system/std",
     "srml-consensus/std",
     "srml-session/std",
+    "srml-balances/std",
+    "srml-timestamp/std",
 ]
