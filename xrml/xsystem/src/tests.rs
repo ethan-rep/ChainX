@@ -1,4 +1,3 @@
-#[test]
-fn it_works() {
-    assert_eq!(2 + 2, 4);
-}
+// Copyright 2018-2019 Chainpool.
+
+#![cfg(test)]
