@@ -21,8 +21,8 @@ sp-runtime = { git = "https://github.com/paritytech/substrate.git", tag = "v2.0.
 [features]
 default = ["std"]
 std = [
-	"serde",
-	"codec/std",
-	"sp-runtime/std",
-	"sp-std/std",
+    "serde",
+    "codec/std",
+    "sp-runtime/std",
+    "sp-std/std",
 ]
