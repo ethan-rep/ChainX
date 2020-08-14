@@ -22,6 +22,7 @@ chainx-primitives = { path = "../../primitives", default-features = false }
 xp-runtime = { path = "../../primitives/runtime", default-features = false }
 
 # ChainX pallets
+xpallet-assets-registrar = { path = "../assets-registrar", default-features = false }
 xpallet-protocol = { path = "../protocol", default-features = false }
 xpallet-support = { path = "../support", default-features = false }
 
@@ -49,6 +50,7 @@ std = [
     "chainx-primitives/std",
     "xp-runtime/std",
 
+    "xpallet-assets-registrar/std",
     "xpallet-protocol/std",
     "xpallet-support/std",
 ]

@@ -29,6 +29,7 @@ impl_outer_event! {
     pub enum MetaEvent for Test {
         system<T>,
         pallet_balances<T>,
+        xpallet_assets_registrar<T>,
         assets<T>,
     }
 }
@@ -83,11 +84,21 @@ impl pallet_balances::Trait for Test {
     type AccountStore = System;
 }
 
+parameter_types! {
+    pub const ChainXAssetId: AssetId = 0;
+}
+
+impl xpallet_assets_registrar::Trait for Test {
+    type Event = MetaEvent;
+    type NativeAssetId = ChainXAssetId;
+    type RegistrarHandler = ();
+}
+
 impl Trait for Test {
     type Event = MetaEvent;
     type Currency = Balances;
+    type OnCreatedAccount = frame_system::CallOnCreatedAccount<Test>;
     type OnAssetChanged = ();
-    type OnAssetRegisterOrRevoke = ();
 }
 
 pub struct ExtBuilder;
@@ -123,8 +134,20 @@ impl ExtBuilder {
             .build_storage::<Test>()
             .unwrap();
 
+        let mut init_assets = vec![];
+        let mut assets_restrictions = vec![];
+        for (a, b, c, d, e) in assets {
+            init_assets.push((a, b, d, e));
+            assets_restrictions.push((a, c))
+        }
+
+        let _ = xpallet_assets_registrar::GenesisConfig {
+            assets: init_assets,
+        }
+        .assimilate_storage::<Test>(&mut storage);
+
         let _ = GenesisConfig::<Test> {
-            assets,
+            assets_restrictions,
             endowed,
             memo_len: 128,
         }
