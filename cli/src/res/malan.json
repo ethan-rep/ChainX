@@ -3,7 +3,7 @@
   "id": "chainx-malan",
   "chainType": "Live",
   "bootNodes": [
-    "/ip4/120.26.57.227/tcp/26789/ws/p2p/12D3KooWANojjJuis3SnDF5hjFGqEUkFHhf34yPgJJLe9yZcznW6"
+    "/ip4/18.142.230.171/tcp/26789/ws/p2p/12D3KooWANojjJuis3SnDF5hjFGqEUkFHhf34yPgJJLe9yZcznW6"
   ],
   "telemetryEndpoints": [
     [
